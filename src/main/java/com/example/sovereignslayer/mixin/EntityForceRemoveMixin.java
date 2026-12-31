@@ -8,6 +8,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.List;
+
 @Mixin(value = Entity.class, priority = 0)
 public abstract class EntityForceRemoveMixin {
 
@@ -16,6 +18,15 @@ public abstract class EntityForceRemoveMixin {
 
     @Shadow
     protected EntityInLevelCallback levelCallback;
+
+    @Shadow
+    public abstract List<Entity> getPassengers();
+
+    @Shadow
+    public abstract void stopRiding();
+
+    @Shadow
+    public abstract void onRemovedFromWorld();
 
     @Inject(method = "setRemoved", at = @At("HEAD"), cancellable = true)
     private void forceRemove(Entity.RemovalReason reason, CallbackInfo ci) {
